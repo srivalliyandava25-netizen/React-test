@@ -1,13 +1,27 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 function Navbar() {
+  const linkClass = ({ isActive }) =>
+    isActive ? "nav-link active" : "nav-link";
+
   return (
-    <nav>
-      <Link to="/">Home</Link>
-      <Link to="/task">Task</Link>
-      <Link to="/about">About</Link>
-      <Link to="/taskform">New Ticket</Link>
+    <nav className="navbar">
+      <div className="brand">SmartTask</div>
+      <div className="nav-links">
+        <NavLink to="/" className={linkClass} end>
+          Home
+        </NavLink>
+        <NavLink to="/task" className={linkClass}>
+          Tasks
+        </NavLink>
+        <NavLink to="/about" className={linkClass}>
+          About
+        </NavLink>
+        <NavLink to="/taskform" className={linkClass}>
+          Add Task
+        </NavLink>
+      </div>
     </nav>
   );
 }

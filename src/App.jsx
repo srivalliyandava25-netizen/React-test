@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import "./App.css";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import TaskForm from "./pages/TaskForm";
@@ -15,9 +16,9 @@ function App() {
     setTasks((prevTasks) => [
       {
         id: Date.now(),
-        ...newTask,
+        ...newTask,   //newtask to newobject
       },
-      ...prevTasks,
+      ...prevTasks,  //old tasks into the new array.i  
     ]);
   };
 
@@ -34,11 +35,21 @@ function App() {
   };
 
   return (
-    <div>
+    <div className="app-shell">
       <BrowserRouter>
         <Navbar />
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route
+            path="/"
+            element={
+              <Home
+                tasks={tasks}
+                onAddTask={handleAddTask}
+                onCompleteTask={handleCompleteTask}
+                onDeleteTask={handleDeleteTask}
+              />
+            }
+          />
           <Route
             path="/taskform"
             element={<TaskForm onAddTask={handleAddTask} />}

@@ -3,22 +3,30 @@ import TaskCard from "../components/TaskCard";
 
 function Task({ tasks, onCompleteTask, onDeleteTask }) {
   return (
-    <div>
-      <h3>Task Dashboard</h3>
+    <section className="panel task-panel">
+      <div className="panel-header">
+        <div>
+          <span className="section-label">Task Dashboard</span>
+          <h2>All tasks</h2>
+        </div>
+        <div className="summary-badge">{tasks.length} tasks listed</div>
+      </div>
 
       {tasks.length === 0 ? (
-        <p>No Tasks Available</p>
+        <p className="empty-state">No tasks available yet.</p>
       ) : (
-        tasks.map((task) => (
-          <TaskCard
-            key={task.id}
-            task={task}
-            onCompleteTask={onCompleteTask}
-            onDeleteTask={onDeleteTask}
-          />
-        ))
+        <div className="task-grid">
+          {tasks.map((task) => (
+            <TaskCard
+              key={task.id}
+              task={task}
+              onCompleteTask={onCompleteTask}
+              onDeleteTask={onDeleteTask}
+            />
+          ))}
+        </div>
       )}
-    </div>
+    </section>
   );
 }
 

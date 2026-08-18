@@ -30,47 +30,60 @@ function TaskForm({ onAddTask }) {
   };
 
   return (
-    <div>
-      <h2>Add new task</h2>
-      <form onSubmit={handleSubmit}>
-        <p>Task Title</p>
-        <input
-          type="text"
-          name="title"
-          value={formData.title}
-          onChange={handleChange}
-          placeholder="eg. Study React component"
-        />
+    <section className="panel new-task-panel">
+      <div className="panel-header">
+        <span className="section-label">Add New Task</span>
+        <h2>Create task</h2>
+      </div>
+      <form className="task-form" onSubmit={handleSubmit}>
+        <label>
+          Task Title
+          <input
+            type="text"
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            placeholder="e.g. Study React components"
+          />
+        </label>
 
-        <p>Category</p>
-        <select
-          name="category"
-          value={formData.category}
-          onChange={handleChange}
-        >
-          <option value="Study">Study</option>
-          <option value="Coding">Coding</option>
-          <option value="Personal">Personal</option>
-          <option value="Health">Health</option>
-        </select>
+        <label>
+          Category
+          <select
+            name="category"
+            value={formData.category}
+            onChange={handleChange}
+          >
+            <option value="Study">Study</option>
+            <option value="Coding">Coding</option>
+            <option value="Personal">Personal</option>
+            <option value="Health">Health</option>
+          </select>
+        </label>
 
-        <p>Priority</p>
-        <select
-          name="priority"
-          value={formData.priority}
-          onChange={handleChange}
-        >
-          <option value="High">High</option>
-          <option value="Medium">Medium</option>
-          <option value="Low">Low</option>
-        </select>
+        <label>
+          Priority
+          <select
+            name="priority"
+            value={formData.priority}
+            onChange={handleChange}
+          >
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
 
-        <p>Status</p>
-        <input type="text" value={formData.status} readOnly />
-        <br />
-        <button type="submit">Create Task</button>
+        <div className="status-row">
+          <span>Status</span>
+          <strong>{formData.status}</strong>
+        </div>
+
+        <button className="primary-button" type="submit">
+          Create Task
+        </button>
       </form>
-    </div>
+    </section>
   );
 }
 
